@@ -1,1 +1,5 @@
-Shatgeepeetee how do i do this project
+#Team roles:
+
+#Mohammad:
+#Othman:
+#Rashed:
