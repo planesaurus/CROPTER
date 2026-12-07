@@ -7,39 +7,59 @@ Our editor helps students turn ordinary photographs into customized, professiona
 ## Platform Compatibility
 
 - **Windows:** Currently supported.
-- **macOS:** Planned support, currently under development.
+- **macOS:** Planned support, In development and testing.
 
-A platform-specific setup application will automatically check for missing dependencies, install them if necessary, and launch the image editor. Existing dependencies will not be reinstalled.
+A platform-specific setup application will automatically check for missing dependencies, install them if necessary, and launch the image editor.
 
 ## Editing Features
 
 - Resize images
 - Adjust brightness
-- Add custom text
+- Add custom text and captions
 - Apply grayscale filters
-- Reset original image resolution
+- Automatic editing preset
+- Randomized editing settings
 
 ## GUI Features
 
 - Live image preview
 - Interactive buttons and sliders
-- Editable numerical settings
-- File selection window
+- Editable numerical input fields
+- Synchronized brightness slider and numerical value
 - Automatic output filenames with `_updated`
 - Original file extension preservation
 - Error and success notifications
+- Original image preservation to prevent cumulative quality loss
 
 ## Adjustable Settings
 
-- Image dimensions (1–4096 pixels)
+- Image width and height (1–4096 pixels)
 - Brightness level (-255 to 255)
 - Caption text
+- Grayscale (enabled or disabled)
 
 ## Automatic Preset
 
-1. Resize the image.
-2. Adjust brightness.
-3. Add a custom caption.
+The automatic preset applies three edits:
+
+1. Resize the image to 800 × 600 pixels.
+2. Increase brightness by 30.
+3. Add the caption "OpenCV Image Studio".
+
+## Randomize
+
+The Randomize button automatically generates different editing settings each time it is clicked:
+
+- Random width and height
+- Random brightness level
+- Random caption from a predefined selection
+- Random grayscale setting
+
+## Reset Features
+
+- **Reset Resolution:** Restores the original image dimensions while preserving other edits.
+- **Reset Brightness:** Restores the original brightness while preserving other edits.
+- **Reset All Edits:** Restores the original photograph after receiving user confirmation.
 
 ## Team Responsibilities
 
@@ -54,39 +74,52 @@ A platform-specific setup application will automatically check for missing depen
 
 - Brightness adjustment
 - Grayscale filter
-- Custom text
-- Adjustable settings
+- Custom captions
+- Image filter functions
 
 ### Rashed
 
 - Graphical user interface
 - Live preview integration
-- Automatic preset
 - Connecting editing functions
 - Invalid input handling
+- Automatic preset
+- Randomize feature
+- Reset controls and confirmation
 - Automatic installation and platform compatibility
+
+## Libraries Used
+
+| Library | Purpose |
+|---|---|
+| OpenCV | Image processing |
+| NumPy | Pixel and array manipulation |
+| Matplotlib | Image visualization |
+| Tkinter | Graphical user interface |
+| OS | File and path management |
+| Random | Randomized editing settings |
 
 ## Installation
 
 ### Windows — Planned Automatic Setup
 
 1. Open `Setup.exe`.
-2. The setup application will check whether Python and the required libraries are installed.
-3. Any missing dependencies will be installed automatically.
+2. The setup application checks for Python and the required libraries.
+3. Missing dependencies are installed automatically.
 4. Click **Launch Image Studio**.
 
 ### macOS — Planned Automatic Setup
 
 1. Open `Setup.app`.
-2. Allow the setup application to check for missing dependencies.
-3. Any missing dependencies will be installed automatically.
+2. The setup application checks for Python and the required libraries.
+3. Missing dependencies are installed automatically.
 4. Click **Launch Image Studio**.
 
-An internet connection may be required during the initial installation.
+An internet connection may be required during initial installation.
 
-### Manual Installation — Windows and macOS
+### Manual Installation
 
-Install Python 3 from the official Python website.
+Install Python 3 before installing the required libraries.
 
 **Windows:**
 
@@ -96,45 +129,55 @@ Install Python 3 from the official Python website.
 
 `python3 -m pip install opencv-python numpy matplotlib`
 
-Tkinter and OS are included with standard Python installations from python.org.
+Tkinter, OS and Random are included with standard Python installations from python.org.
 
 ## How to Run
 
-### Automatic Launcher (Planned)
-
-Open the setup application for your operating system and click **Launch Image Studio**.
-
-### Manual Launch
-
-On Windows, run:
+### Windows
 
 `python gui.py`
 
-On macOS, run:
+### macOS
 
 `python3 gui.py`
 
 ### Using the Editor
 
 1. Click **Open Image** and select a photograph.
-2. Select an editing feature.
-3. Adjust the desired settings.
-4. View the changes in the live preview.
+2. Adjust the desired editing settings.
+3. View the changes in the live preview.
+4. Optionally use the Automatic Preset or Randomize feature.
 5. Click **Save Image** to export the edited photograph.
+
+## Project Files
+
+| File | Purpose |
+|---|---|
+| gui.py | Graphical user interface |
+| main.py | Editing logic and alternative terminal interface |
+| image_utils.py | Image loading, saving, resizing and preview |
+| filters.py | Brightness, grayscale and caption functions |
+| README.md | Project documentation |
 
 ## Testing
 
 | Test | Expected Result | Actual Result |
 |---|---|---|
-| Portrait preset | Three edits applied | Pending |
-| Landscape image | All four edits work | Pending |
-| Adjustable settings | Different outputs | Pending |
-| Missing image | Error notification | Pending |
-| Invalid dimensions | Error notification | Pending |
 | Image loading | Image appears in preview | Passed |
 | Image saving | Image saved successfully | Passed |
 | Automatic filename | `_updated` added to filename | Passed |
-| Resolution reset | Original resolution restored | Pending |
+| Image resizing | Dimensions change correctly | Passed |
+| Resolution reset | Original dimensions restored | Pending final test |
+| Brightness adjustment | Live brightness changes | Passed |
+| Brightness numerical input | Slider and value synchronize | Passed |
+| Custom caption | Text appears on image | Passed |
+| Grayscale toggle | Switch between color and grayscale | Pending final test |
+| Automatic preset | Three edits applied | Pending final test |
+| Randomize | Random editing settings applied | Pending final test |
+| Reset All | Confirmation appears and edits reset | Pending final test |
+| Combined edits | Previous edits remain intact | Pending final test |
+| Invalid dimensions | Error notification appears | Pending final test |
+| Missing image | Error notification appears | Pending final test |
 | Windows automatic setup | Missing dependencies installed | Pending |
 | macOS compatibility | Application runs successfully | Pending |
 | macOS automatic setup | Missing dependencies installed | Pending |
