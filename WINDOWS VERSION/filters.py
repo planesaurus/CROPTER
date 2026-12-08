@@ -1,6 +1,3 @@
-#othamns part
-
-
 import cv2
 import numpy as np
 
@@ -32,8 +29,8 @@ def add_text(image, caption_text):
     )
 
     if text_w > max(1, width - 2 * pad) or text_h + baseline > max(1, height - 2 * pad):
-        font_scale *= min(
-            max(1, width - 2 * pad) / max(1, text_w),
+        font_scale = min(
+            max(1, width - 2 pad) / max(1, text_w),
             max(1, height - 2 * pad) / max(1, text_h + baseline)
         )
         font_scale = max(0.01, font_scale)
