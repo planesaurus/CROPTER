@@ -15,7 +15,6 @@ def load_image(filename):
         return None
 
     try:
-        # NumPy file access also handles Unicode paths on Windows.
         data = np.fromfile(path, dtype=np.uint8)
         return cv2.imdecode(data, cv2.IMREAD_COLOR) if data.size else None
     except (cv2.error, OSError, ValueError):
