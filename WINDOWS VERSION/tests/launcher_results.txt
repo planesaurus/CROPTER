@@ -1,0 +1,3 @@
+PASS: missing GUI.py reports a useful error and exits 1.
+ERROR: GUI.py is missing. Keep all project files together.
+Press any key to continue . . . 

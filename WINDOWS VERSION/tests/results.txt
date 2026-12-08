@@ -1,0 +1,20 @@
+test_broken_library_does_not_trigger_package_install (test_setup_terminal.ExtraTests) ... ok
+Installing missing libraries: numpy
+test_only_missing_package_requested (test_setup_terminal.ExtraTests) ... ok
+test_terminal_defaults_and_original_protection (test_setup_terminal.ExtraTests) ... ok
+test_verification_failure_does_not_mark_setup_complete (test_setup_terminal.ExtraTests) ... ok
+test_brightness_sync_invalid_and_reset (test_studio.StudioTests) ... ok
+test_caption_replacement_clear_and_preserved_edits (test_studio.StudioTests) ... ok
+test_layout_and_scroll (test_studio.StudioTests) ... ok
+test_loading_and_missing_images (test_studio.StudioTests) ... ok
+test_no_image_actions (test_studio.StudioTests) ... ok
+test_open_consecutively_cancel_and_missing (test_studio.StudioTests) ... ok
+test_preset_randomize_and_reset_confirmation (test_studio.StudioTests) ... ok
+test_resize_validation_and_resolution_reset (test_studio.StudioTests) ... ok
+test_save_names_extensions_and_source_protection (test_studio.StudioTests) ... ok
+First-time setup completed.
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.490s
+
+OK
